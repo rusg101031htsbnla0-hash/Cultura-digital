@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura Digital - Salud y Bienestar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --accent: #10b981;
+            --accent-dark: #059669;
+            --bg-light: #f0fdf4;
+            --text-main: #334155;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f8fafc;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Menú de Navegación */
+        header {
+            background-color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--primary);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+
+        nav a {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 15px;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent);
+            background-color: var(--bg-light);
+        }
+
+        /* Estructura de Secciones */
+        .page {
+            display: none;
+            max-width: 1100px;
+            margin: 100px auto 40px auto;
+            padding: 20px;
+            animation: slideUp 0.4s ease forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--primary);
+        }
+
+        /* Estilo de la Portada */
+        .portada-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: white;
+            padding: 80px 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.15);
+            margin-bottom: 30px;
+        }
+
+        .portada-hero h1 {
+            color: white;
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .portada-hero .sub {
+            font-size: 20px;
+            color: #93c5fd;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .student-info {
+            background: rgba(255, 255, 255, 0.08);
+            display: inline-grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 20px 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 18px;
+            text-align: left;
+        }
+
+        .student-info i {
+            color: var(--accent);
+            margin-right: 8px;
+        }
+
+        /* Contenido de Temas */
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-header h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: #64748b;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--bg-light);
+            color: var(--accent);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .card ul li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+        }
+
+        .card ul li i {
+            color: var(--accent);
+            font-size: 12px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">Salud<span>Digital</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" onclick="navegar('portada', event)">Portada</a></li>
+                    <li><a href="#" class="nav-link" onclick="navegar('alimentacion', event)">Alimentación</a></li>
+                    <li><a href="#" class="nav-link" onclick="navegar('actividad', event)">Actividad Física</a></li>
+                    <li><a href="#" class="nav-link" onclick="navegar('mental', event)">Salud Mental</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div id="portada" class="page active">
+        <div class="portada-hero">
+            <h1>Salud y Bienestar Integral</h1>
+            <p class="sub">Un enfoque digital para una vida más saludable y equilibrada</p>
+            
+            <div class="student-info">
+                <div><i class="fa-solid fa-book"></i> <strong>Materia:</strong> Cultura Digital</div>
+                <div><i class="fa-solid fa-user"></i> <strong>Alumno:</strong> Gilberto Rubiño S.</div>
+            </div>
+        </div>
+        
+        <div class="card" style="text-align: center; max-width: 700px; margin: 0 auto;">
+            <h3>Propósito del Proyecto</h3>
+            <p style="color: #64748b; font-size: 17px; margin-top: 10px;">Esta plataforma web fue desarrollada con el fin de concientizar sobre la importancia de mantener hábitos saludables en nuestro día a día, divididos en tres pilares esenciales: Nutrición, Ejercicio Diario y Estabilidad Emocional.</p>
+        </div>
+    </div>
+
+    <div id="alimentacion" class="page">
+        <div class="section-header">
+            <h2>Sana Alimentación</h2>
+            <p>La base fundamental para el correcto funcionamiento de nuestro cuerpo y mente.</p>
+        </div>
+        
+        <div class="grid-cards">
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-apple-whole"></i></div>
+                <h3>Dieta Equilibrada</h3>
+                <p>Incorporar todos los grupos de alimentos en porciones adecuadas para obtener los nutrientes necesarios.</p>
+                <ul>
+                    <li><i class="fa-solid fa-circle"></i> Más frutas y verduras frescas.</li>
+                    <li><i class="fa-solid fa-circle"></i> Granos enteros y proteínas magras.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-droplet"></i></div>
+                <h3>Hidratación Constante</h3>
+                <p>El agua regula la temperatura del cuerpo, ayuda a la digestión y mantiene activos los órganos vitales.</p>
+                <ul>
+                    <li><i class="fa-solid fa-circle"></i> Tomar de 2 a 2.5 litros al día.</li>
+                    <li><i class="fa-solid fa-circle"></i> Evitar refrescos y bebidas azucaradas.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-clock"></i></div>
+                <h3>Horarios Regulares</h3>
+                <p>Mantener una rutina establecida en las comidas ayuda a controlar el metabolismo y la energía corporal.</p>
+                <ul>
+                    <li><i class="fa-solid fa-circle"></i> No saltarse el desayuno.</li>
+                    <li><i class="fa-solid fa-circle"></i> Cenar ligero antes de dormir.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="actividad" class="page">
+        <div class="section-header">
+            <h2>Actividad Física</h2>
+            <p>Mantener el cuerpo en movimiento es clave para prevenir enfermedades crónicas.</p>
+        </div>
+        
+        <div class="grid-cards">
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-person-running"></i></div>
+                <h3>Ejercicio Diario</h3>
+                <p>Al menos 30 minutos de actividad moderada al día generan cambios drásticos en la condición física general.</p>
+                <ul>
+                    <li><i class="fa-solid fa-circle"></i> Caminatas rápidas o correr.</li>
+                    <li><i class="fa-solid fa-circle"></i> Ciclismo o natación recreativa.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                <h3>Fortalecimiento</h3>
+                <p>Ejercicios de resistencia para cuidar la masa muscular y mantener la densidad ósea fuerte.</p>
+                <ul>
+                    <li><i class="fa-solid fa-circle"></i> Rutinas con peso corporal (lagartijas, sentadillas).</li>
+                    <li><i class="fa-solid fa-circle"></i> Uso moderado de pesas o ligas.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-child-reaching"></i></div>
+                <h3>Flexibilidad</h3>
+                <p>Los estiramientos previenen lesiones, mejoran la postura corporal y relajan la tensión muscular.</p>
+                <ul>
+                    <li><i class="fa-solid fa-circle"></i> Sesiones breves de Yoga.</li>
+                    <li><i class="fa-solid fa-circle"></i> Estiramientos después del ejercicio.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="mental" class="page">
+        <div class="section-header">
+            <h2>Salud Mental</h2>
+            <p>Cuidar tus emociones y pensamientos es igual de importante que la salud del cuerpo.</p>
+        </div>
+        
+        <div class="grid-cards">
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
+                <h3>Gestión del Estrés</h3>
+                <p>Aprender a identificar detonantes de ansiedad y aplicar técnicas de respiración o meditación profunda.</p>
+                <ul>
+                    <li><i class="fa-solid fa-circle"></i> Pausas activas durante el estudio.</li>
+                    <li><i class="fa-solid fa-circle"></i> Ejercicios de respiración consciente.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-bed"></i></div>
+                <h3>Descanso Reparador</h3>
+                <p>El sueño permite que el cerebro procese la información del día y recupere los niveles de energía adecuados.</p>
+                <ul>
+                    <li><i class="fa-solid fa-circle"></i> Dormir entre 7 y 8 horas diarias.</li>
+                    <li><i class="fa-solid fa-circle"></i> Desconectarse de pantallas antes de acostarse.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-heart"></i></div>
+                <h3>Conexión Social</h3>
+                <p>Compartir tiempo de calidad con amigos y familia fortalece el autoestima y la seguridad emocional.</p>
+                <ul>
+                    <li><i class="fa-solid fa-circle"></i> Expresar las emociones abiertamente.</li>
+                    <li><i class="fa-solid fa-circle"></i> Mantener pasatiempos saludables fuera de internet.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Proyecto Escolar de Cultura Digital. Diseñado por Gilberto Rubiño S.</p>
+    </footer>
+
+    <script>
+        function navegar(sectionId, event) {
+            event.preventDefault();
+            
+            // Ocultar todas las secciones
+            const secciones = document.querySelectorAll('.page');
+            secciones.forEach(sec => sec.classList.remove('active'));
+            
+            // Desactivar botones del menú
+            const enlaces = document.querySelectorAll('.nav-link');
+            enlaces.forEach(link => link.classList.remove('active'));
+            
+            // Mostrar la sección seleccionada y activar su botón
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Subir la pantalla al inicio de la sección de manera suave
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
